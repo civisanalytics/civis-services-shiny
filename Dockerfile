@@ -23,8 +23,10 @@ RUN apt-get update && \
     done && \
     [ "$n" -eq 2 ] && \
     update-ca-certificates && \
-    ! awk -v c='openssl x509 -noout -subject' '/BEGIN CERT/{close(c); p=1} p{print | c} /END CERT/{p=0}' \
-      /etc/ssl/certs/ca-certificates.crt | grep -qE "$bad"
+    subjects=$(awk -v c='openssl x509 -noout -subject' '/BEGIN CERT/{close(c); p=1} p{print | c} /END CERT/{p=0}' \
+      /etc/ssl/certs/ca-certificates.crt) && \
+    [ -n "$subjects" ] && \
+    ! printf '%s\n' "$subjects" | grep -qE "$bad"
 
 RUN pip3 install 'certifi>=2026.10.19' && \
     rm -rf ~/.cache/pip
