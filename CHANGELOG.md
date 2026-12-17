@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 ## [2.2.2] - 2026-12-17
 
 - ca-certificates -> 20240203~20.04.1 or later with emSign ECC Root CA - G3 and AAA Certificate Services deselected, and certifi -> 2026.10.19 or later, so neither trusts the two roots that chain to the compromised eMudhra intermediates
+- Both also drop other roots Mozilla has removed since 2.2.1's versions, 20 from the OS bundle (such as DST Root CA X3 and the TrustCor roots) and 62 from certifi (such as DigiCert Global Root CA, GlobalSign Root CA and Baltimore CyberTrust Root), and add newer ones
 - Built on the 2.2.1 image, so every other package is unchanged
 
 ## [2.2.1] - 2020-05-31
